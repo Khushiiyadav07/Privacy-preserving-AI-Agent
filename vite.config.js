@@ -4,12 +4,12 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
-  base: '/Privacy-preserving-AI-Agent/',
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/Privacy-preserving-AI-Agent/' : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
-})
+}))
